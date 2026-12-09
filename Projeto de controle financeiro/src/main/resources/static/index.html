@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#fff7fb">
+    <title>Meu Dinheiro | Controle financeiro</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="app-shell">
+    <!-- Navegação principal e identidade visual do aplicativo. -->
+    <aside class="sidebar">
+        <a class="brand" href="/" aria-label="Meu Dinheiro, início">
+            <span class="brand-mark" aria-hidden="true">♡</span>
+            <span>meu<span class="brand-light">dinheiro</span></span>
+        </a>
+        <div class="side-intro">
+            <span class="eyebrow">SEU CANTINHO FINANCEIRO</span>
+            <h2>Mais leveza para cuidar do seu dinheiro.</h2>
+            <p>Pequenos passos também levam a grandes planos.</p>
+        </div>
+        <div class="sidebar-note"><span class="note-icon" aria-hidden="true">✿</span><p>Você está no controle. Um lançamento de cada vez.</p></div>
+        <div class="sidebar-footer"><span class="status-dot"></span> Seus dados ficam neste projeto</div>
+    </aside>
+
+    <!-- Resumo financeiro, formulário e lista de lançamentos. -->
+    <main class="main-content">
+        <header class="topbar">
+            <div><p class="eyebrow">PAINEL FINANCEIRO</p><h1>Seu dinheiro, com carinho <span aria-hidden="true">✦</span></h1><p class="subtitle">Acompanhe seu mês e celebre cada conquista.</p></div>
+            <label class="month-control" for="month-filter"><span aria-hidden="true">▦</span><input id="month-filter" type="month" aria-label="Mês dos indicadores"></label>
+        </header>
+
+        <section class="summary-grid" aria-label="Resumo financeiro">
+            <article class="summary-card expense-card"><div class="card-heading"><span>GASTOS NO MÊS</span><span class="card-icon">↘</span></div><strong id="month-expenses" class="summary-value">R$ 0,00</strong><p id="expense-caption">Suas despesas no mês selecionado</p></article>
+            <article class="summary-card balance-card"><div class="card-heading"><span>SALDO ATUAL</span><span class="card-icon">♡</span></div><strong id="total-balance" class="summary-value">R$ 0,00</strong><p>Receitas menos despesas cadastradas</p></article>
+            <article class="summary-card available-card"><div class="card-heading"><span>SALDO DO MÊS</span><span class="card-icon">✿</span></div><strong id="month-balance" class="summary-value">R$ 0,00</strong><p>O que sobrou das receitas deste mês</p></article>
+            <article class="summary-card goal-card"><div class="card-heading"><span>FALTA PARA SUA META</span><span class="card-icon">☆</span></div><strong id="goal-remaining" class="summary-value">R$ 0,00</strong><p id="goal-caption">Defina uma meta de economia mensal</p><div class="progress-track" aria-label="Progresso da meta"><span id="goal-progress"></span></div></article>
+        </section>
+
+        <!-- Meta opcional: o progresso considera o saldo positivo do mês selecionado. -->
+        <section class="goal-strip">
+            <div class="goal-copy"><span class="goal-sparkle" aria-hidden="true">✧</span><div><strong>Seu plano de economia</strong><p>Quanto você quer guardar por mês?</p></div></div>
+            <form id="goal-form" class="goal-form"><label class="sr-only" for="goal-input">Meta de economia mensal em reais</label><span>R$</span><input id="goal-input" type="number" min="0" step="0.01" placeholder="Ex.: 500,00"><button class="button button-soft" type="submit">Salvar meta</button></form>
+        </section>
+
+        <div class="workspace-grid">
+            <!-- O mesmo formulário serve para criar e editar um lançamento. -->
+            <section class="panel form-panel">
+                <div class="section-heading"><div><p class="eyebrow">NOVO REGISTRO</p><h2 id="form-title">Adicionar lançamento</h2></div><span class="heading-flower" aria-hidden="true">✿</span></div>
+                <form id="transaction-form">
+                    <input id="transaction-id" type="hidden">
+                    <label for="description">O que foi?</label><input id="description" type="text" maxlength="120" placeholder="Ex.: mercado, salário..." required>
+                    <div class="form-row">
+                        <div class="field-group"><label for="amount">Valor</label><div class="input-with-prefix"><span>R$</span><input id="amount" type="number" min="0.01" step="0.01" placeholder="0,00" required></div></div>
+                        <div class="field-group"><label for="type">Tipo</label><select id="type" required><option value="DESPESA">Despesa</option><option value="RECEITA">Receita</option></select></div>
+                    </div>
+                    <label for="category">Categoria</label><input id="category" type="text" maxlength="60" list="category-suggestions" placeholder="Ex.: alimentação" required>
+                    <datalist id="category-suggestions"><option value="Moradia"><option value="Alimentação"><option value="Transporte"><option value="Saúde"><option value="Lazer"><option value="Trabalho"><option value="Educação"></datalist>
+                    <label for="date">Data</label><input id="date" type="date" required>
+                    <button id="submit-button" class="button button-primary submit-button" type="submit"><span aria-hidden="true">＋</span> Adicionar lançamento</button>
+                    <button id="cancel-edit" class="cancel-button hidden" type="button">Cancelar edição</button>
+                </form>
+            </section>
+
+            <!-- Lista sincronizada com os lançamentos salvos pela API. -->
+            <section class="panel transactions-panel">
+                <div class="section-heading list-heading"><div><p class="eyebrow">SEU HISTÓRICO</p><h2>Lançamentos</h2></div><span id="transaction-count" class="count-pill">0 registros</span></div>
+                <div class="table-wrap">
+                    <table><thead><tr><th>DESCRIÇÃO</th><th>CATEGORIA</th><th>DATA</th><th>VALOR</th><th><span class="sr-only">Ações</span></th></tr></thead><tbody id="transaction-list"></tbody></table>
+                    <div id="empty-state" class="empty-state"><span aria-hidden="true">♡</span><strong>Seu espaço está prontinho</strong><p>Adicione seu primeiro lançamento para começar.</p></div>
+                </div>
+            </section>
+        </div>
+        <footer class="page-footer">Feito para você cuidar bem dos seus planos <span aria-hidden="true">♡</span></footer>
+    </main>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="/app.js" defer></script>
+</body>
+</html>
